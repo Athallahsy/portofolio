@@ -83,7 +83,14 @@ export default function Projects() {
           {/* Wheat-Paste Poster Grid (.posters > .bposter) */}
           <ul className="relative z-10 grid grid-cols-1 min-[901px]:grid-cols-3 gap-7 lg:gap-12 items-start m-0 p-0 list-none">
             {FEATURED_PROJECTS.map((proj) => (
-              <li key={proj.num} className="bposter">
+              <li
+                key={proj.num}
+                className={
+                  proj.num === "07"
+                    ? "bposter min-[901px]:col-start-2"
+                    : "bposter"
+                }
+              >
                 <button
                   type="button"
                   onClick={() => {
@@ -286,28 +293,30 @@ export default function Projects() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#0b0d12]/15">
-              {selectedProject.liveLink && (
-                <a
-                  href={selectedProject.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 bg-[#0b0d12] text-[#e9ff2e] font-sign text-xs uppercase tracking-wider hover:bg-[#ff3d8b] hover:text-white transition-colors"
-                >
-                  {lang === "id" ? "BUKA WEBSITE ↗" : "LIVE DEMO ↗"}
-                </a>
-              )}
-              {selectedProject.githubLink && (
-                <a
-                  href={selectedProject.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 border-2 border-[#0b0d12] text-[#0b0d12] font-sign text-xs uppercase tracking-wider hover:bg-[#0b0d12] hover:text-[#f4f1ea] transition-colors"
-                >
-                  GITHUB REPO ↗
-                </a>
-              )}
-            </div>
+            {(selectedProject.liveLink || selectedProject.githubLink) && (
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#0b0d12]/15">
+                {selectedProject.liveLink && (
+                  <a
+                    href={selectedProject.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 bg-[#0b0d12] text-[#e9ff2e] font-sign text-xs uppercase tracking-wider hover:bg-[#ff3d8b] hover:text-white transition-colors"
+                  >
+                    {lang === "id" ? "BUKA WEBSITE ↗" : "LIVE DEMO ↗"}
+                  </a>
+                )}
+                {selectedProject.githubLink && (
+                  <a
+                    href={selectedProject.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 border-2 border-[#0b0d12] text-[#0b0d12] font-sign text-xs uppercase tracking-wider hover:bg-[#0b0d12] hover:text-[#f4f1ea] transition-colors"
+                  >
+                    GITHUB REPO ↗
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}
