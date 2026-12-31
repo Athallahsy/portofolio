@@ -372,7 +372,7 @@ export default function Nav() {
         </ul>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#232836] pt-4 text-xs font-bold uppercase tracking-[0.15em] text-[#8a91a1]">
-          <span>{PROFILE.location}</span>
+          <span>{PROFILE.location[lang]}</span>
           <div className="flex items-center gap-5">
             <a
               href={PROFILE.github}

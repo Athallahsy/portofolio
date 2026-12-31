@@ -4,7 +4,7 @@ export interface TrackItem {
   code: string;
   title: string;
   role: string;
-  period: string;
+  period: string | { en: string; id: string };
   color: string;
   accentName: "yellow" | "pink" | "cyan" | "green" | "lamp";
   summary: { en: string; id: string };
@@ -27,6 +27,15 @@ export interface ProjectPoster {
   tilt: string;
   liveLink?: string;
   githubLink?: string;
+  metricsCard?: {
+    statusChip: string;
+    badge: string;
+    stats: Array<{
+      label: string;
+      value: string;
+      valueColor: string;
+    }>;
+  };
 }
 
 export interface StickerItem {
@@ -84,7 +93,10 @@ export const PROFILE = {
   whatsappDisplay: "+62 856-5001-877",
   github: "https://github.com/athallahsy",
   linkedin: "https://linkedin.com/in/athallahsy",
-  location: "Banjarbaru, Indonesia · Open to relocate to Bandung",
+  location: {
+    en: "Semarang, Indonesia · Open to onsite in Semarang and Bandung, or remote",
+    id: "Semarang, Indonesia · Terbuka onsite di Semarang dan Bandung, atau remote",
+  },
   education: "D4 TRPL Politeknik IDN Bogor (Semester 5)",
 };
 
@@ -115,12 +127,12 @@ export const TRACKS: TrackItem[] = [
     code: "A1",
     title: "JS Florist & Poppy Florist",
     role: "IT Staff / Support · Banjarbaru",
-    period: "Sep 2026 - Present",
+    period: { en: "Sep 2026 – Dec 2026", id: "Sep 2026 – Des 2026" },
     color: "#ff3b24",
     accentName: "yellow",
     summary: {
-      en: "Managing production e-commerce, Laravel POS maintenance, AI WhatsApp customer service automation, web performance optimization, and cPanel infrastructure.",
-      id: "Menangani sistem e-commerce produksi, maintenance POS berbasis Laravel, otomasi CS WhatsApp berbasis AI, optimasi performa web, dan infrastruktur cPanel.",
+      en: "Managed production e-commerce, Laravel POS maintenance, AI WhatsApp customer service automation, two Android apps (Flutter, two flavors), web performance optimization, and cPanel infrastructure.",
+      id: "Menangani sistem e-commerce produksi, maintenance POS berbasis Laravel, otomasi CS WhatsApp berbasis AI, dua aplikasi Android (Flutter, dua flavor), optimasi performa web, dan infrastruktur cPanel.",
     },
     highlights: {
       en: [
@@ -153,11 +165,11 @@ export const TRACKS: TrackItem[] = [
     },
     highlights: {
       en: [
-        "Audited and patched an IDOR vulnerability so users strictly access only their own financial records.",
+        "Fixed an IDOR vulnerability flagged by an AI tool during a security audit using Eloquent scoping, Laravel Policies, and automated feature tests so users strictly access only their own financial records.",
         "Powers a companion Flutter mobile app over the exact same versioned REST API.",
       ],
       id: [
-        "Melakukan audit keamanan dan menutup celah IDOR agar data transaksi tiap user terisolasi penuh.",
+        "Memperbaiki celah IDOR yang ditandai alat AI saat audit keamanan menggunakan Eloquent scoping, Laravel Policy, dan automated feature tests agar data transaksi tiap user terisolasi penuh.",
         "Digunakan langsung oleh aplikasi mobile Flutter lewat REST API yang sama.",
       ],
     },
@@ -245,8 +257,8 @@ export const FEATURED_PROJECTS: ProjectPoster[] = [
     coverHeadline: "Finance API",
     tags: ["Laravel 12", "Sanctum", "Filament", "MySQL"],
     desc: {
-      en: "API-first personal finance manager with Filament admin, PDF reports, automated tests, and patched IDOR security.",
-      id: "Manajer keuangan API-first dengan panel Filament, laporan PDF, automated test, dan perbaikan keamanan IDOR.",
+      en: "API-first personal finance manager with Filament admin, PDF reports, and an IDOR vulnerability (flagged by an AI tool during a security audit) fixed with Eloquent scoping, Laravel Policies, and automated feature tests.",
+      id: "Manajer keuangan API-first dengan panel Filament, laporan PDF, serta perbaikan celah IDOR (ditandai alat AI saat audit keamanan) dengan Eloquent scoping, Laravel Policy, dan automated feature tests.",
     },
     screenshot: "/images/finote.png",
     aspect: "landscape",
@@ -342,6 +354,39 @@ export const FEATURED_PROJECTS: ProjectPoster[] = [
     screenshot: null,
     aspect: "landscape",
     tilt: "rotate-1",
+    metricsCard: {
+      statusChip: "WA-BOT · TESTED LIVE",
+      badge: "PROD",
+      stats: [
+        { label: "LCP SPEED", value: "23.1s -> 3.6s", valueColor: "#e9ff2e" },
+        { label: "AUDIT FIXES", value: "12+ PATCHED", valueColor: "#3dff8a" },
+      ],
+    },
+  },
+  {
+    num: "07",
+    title: "Poppy & JS Florist Android Apps",
+    category: "FLUTTER · IT STAFF",
+    year: "2026",
+    accentColor: "#22d3ff",
+    coverSubtitle: "Poppy & JS Florist · Flutter",
+    coverHeadline: "Android Apps",
+    tags: ["Flutter", "Dart", "Riverpod", "Dio"],
+    desc: {
+      en: "Two Android apps (Poppy Florist and JS Florist) built from one Flutter codebase with two product flavors, each with its own theme and layout. Covers catalog, cart, checkout, payment and order tracking against the store's existing API. 43 automated tests; the release build was handed over to the next IT for Play Store publishing.",
+      id: "Dua aplikasi Android (Poppy Florist dan JS Florist) dari satu codebase Flutter dengan dua flavor, masing-masing punya tema dan tata letak sendiri. Mencakup katalog, keranjang, checkout, pembayaran, dan pelacakan pesanan lewat API toko yang sudah ada. 43 test otomatis; build release diserahkan ke IT penerus untuk publikasi Play Store.",
+    },
+    screenshot: null,
+    aspect: "landscape",
+    tilt: "-rotate-1",
+    metricsCard: {
+      statusChip: "FLUTTER · 2 FLAVORS",
+      badge: "ANDROID",
+      stats: [
+        { label: "ARCHITECTURE", value: "2 APPS · 1 CODEBASE", valueColor: "#e9ff2e" },
+        { label: "AUTOMATED", value: "43 TESTS", valueColor: "#3dff8a" },
+      ],
+    },
   },
 ];
 
@@ -612,8 +657,8 @@ export const CRATE_RECORDS: CrateRecord[] = [
     textColor: "#0b0d12",
     labelCode: "EXP-01",
     desc: {
-      en: "IT Staff / Support since Sep 2026: shipped an AI WhatsApp ordering bot, fixed 12+ checkout security findings with server-side validation, maintained Laravel POS, and cut LCP from 23.1s to 3.6s.",
-      id: "IT Staff / Support sejak Sep 2026: merilis bot WhatsApp AI order, menutup 12+ bug keamanan checkout dengan validasi server-side, maintenance POS Laravel, dan memangkas LCP 23,1s ke 3,6s.",
+      en: "IT Staff / Support (Sep 2026 – Dec 2026): shipped an AI WhatsApp ordering bot, fixed 12+ checkout security findings with server-side validation, maintained Laravel POS, and cut LCP from 23.1s to 3.6s.",
+      id: "IT Staff / Support (Sep 2026 – Des 2026): merilis bot WhatsApp AI order, menutup 12+ bug keamanan checkout dengan validasi server-side, maintenance POS Laravel, dan memangkas LCP 23,1s ke 3,6s.",
     },
     highlights: {
       en: [
@@ -747,22 +792,22 @@ export const CRATE_RECORDS: CrateRecord[] = [
     id: "cr-8",
     year: "NEXT",
     title: "Open to Fullstack Roles & Internships",
-    subtitle: "Banjarbaru -> Bandung / Remote",
+    subtitle: "Semarang / Bandung / Remote",
     color: "#1e2a6e",
     textColor: "#e9ff2e",
     badgeColor: "#22d3ff",
     labelCode: "BND-26",
     desc: {
-      en: "Currently based in Banjarbaru, Indonesia and ready to relocate to Bandung (or join remote teams) for fullstack engineering internships, junior dev positions, and collaborative product builds.",
-      id: "Berdomisili di Banjarbaru, Indonesia dan siap pindah ke Bandung (atau bekerja remote) untuk magang fullstack, junior developer, maupun kolaborasi tim produk.",
+      en: "Based in Semarang, Indonesia and open to onsite roles in Semarang and Bandung, or remote teams, for fullstack engineering internships, junior dev positions, and collaborative product builds.",
+      id: "Berdomisili di Semarang, Indonesia dan terbuka untuk onsite di Semarang dan Bandung, atau remote, untuk magang fullstack, junior developer, maupun kolaborasi tim produk.",
     },
     highlights: {
       en: [
-        "Available for on-site in Bandung or remote",
+        "Open to onsite in Semarang and Bandung, or remote",
         "Proven experience shipping & securing live systems",
       ],
       id: [
-        "Siap on-site di Bandung maupun remote",
+        "Terbuka onsite di Semarang dan Bandung, atau remote",
         "Berpengalaman langsung merilis & mengamankan sistem produksi",
       ],
     },
@@ -773,94 +818,91 @@ export const SINGLE_ARTICLES: SingleArticle[] = [
   {
     id: "art-1",
     side: "Side A · 1",
-    dateLabel: "SEP 2026",
-    title: "Cutting Florist LCP from 23.1s to 3.6s & Fixing 12+ Checkout Bugs",
+    dateLabel: "DEC 2026",
+    title: "Why I Put Business Rules in Code, Not in AI Prompts",
     minutes: 4,
     color: "#ff3d8b",
     ink: "#0b0d12",
-    coverImage: "/images/herbal-qaf.png",
-    coverPosition: "75% center",
-    tags: ["performance", "checkout-security", "cpanel"],
+    coverImage: "/images/case-wa-bot-ss.png",
+    coverPosition: "center center",
+    tags: ["gemini-api", "whatsapp-api", "hmac"],
     excerpt: {
-      en: "How bulk WebP conversion, image resizing, caching, and server-side price validation transformed a live florist e-commerce site.",
-      id: "Bagaimana konversi WebP massal, resize gambar, caching, dan validasi harga server-side mengubah performa & keamanan toko bunga produksi.",
+      en: "How we kept prices, 2-hour lead times, and order limits in deterministic code with 218 unit tests, HMAC webhooks, and Gemini Vision.",
+      id: "Bagaimana aturan harga, jeda pesanan 2 jam, dan batas order dijaga di kode deterministik dengan 218 unit test, webhook HMAC, dan Gemini Vision.",
     },
     body: {
       en: [
-        "When I joined JS Florist & Poppy Florist as IT Staff / Support, the live e-commerce homepage took 23.1 seconds to reach Largest Contentful Paint due to oversized uncompressed product photos.",
-        "Through automated bulk resizing, WebP conversion, and caching configuration on cPanel, homepage LCP dropped from 23.1s down to 3.6s.",
-        "Alongside speed, I audited the entire checkout flow and resolved 12+ security findings — most critically enforcing server-side price validation so tampered client payloads could never alter order totals.",
-        "On the in-store Laravel POS built by a previous developer, I also diagnosed and fixed duplicate transaction ID checkout errors and added multi-cashier account support.",
+        "At JS Florist & Poppy Florist, I built an AI WhatsApp bot for customer service and ordering: answering catalog questions (±70 products), guiding customers through checkout into the cashier system, and handing conversations over to staff when needed — tested live on the store's official WhatsApp number.",
+        "Instead of trusting prompts with critical rules, every business constraint lives in code: prices always come from the database, orders enforce a 2-hour minimum lead time, pending orders are capped per phone number, and explicit confirmation is required before creating an order — backed by 218 unit tests.",
+        "On the webhook layer, incoming events are protected with HMAC signature verification, event deduplication, and masked customer phone numbers in logs.",
+        "For payment proof, the bot uses Gemini Vision to recognize transfer receipts while keeping final order state strictly validated by application code.",
       ],
       id: [
-        "Saat bergabung di JS Florist & Poppy Florist sebagai IT Staff / Support, homepage e-commerce yang berjalan sempat membutuhkan 23,1 detik untuk mencapai Largest Contentful Paint karena foto produk raksasa tanpa kompresi.",
-        "Melalui bulk resizing, konversi WebP, dan konfigurasi caching di cPanel, LCP homepage turun drastis dari 23,1 detik menjadi 3,6 detik.",
-        "Selain kecepatan, saya mengaudit alur checkout dan menutup 12+ temuan keamanan — terutama memastikan validasi harga berjalan di server-side agar payload dari sisi klien tidak bisa memanipulasi total belanja.",
-        "Di sistem POS Laravel buatan developer sebelumnya, saya juga memperbaiki error checkout akibat duplicate transaction ID dan menambahkan fitur akun kasir.",
+        "Di JS Florist & Poppy Florist, saya membangun bot WhatsApp AI untuk layanan pelanggan dan pemesanan: menjawab pertanyaan katalog (±70 produk), memandu pesanan sampai tercatat di sistem kasir, dan menyerahkan chat ke admin bila perlu — diuji langsung di nomor WhatsApp resmi toko.",
+        "Alih-alih menyerahkan aturan penting ke prompt AI, seluruh aturan bisnis diterapkan di kode: harga selalu diambil dari database, jeda pesanan minimal 2 jam, batas pesanan pending per nomor, dan konfirmasi eksplisit sebelum pesanan dibuat — didukung 218 unit test.",
+        "Di sisi webhook, event yang masuk diamankan dengan verifikasi tanda tangan HMAC, deduplikasi event, serta penyamaran nomor pelanggan di log.",
+        "Untuk bukti pembayaran, bot mengenali bukti transfer memakai Gemini Vision sementara status akhir pesanan tetap divalidasi ketat di kode aplikasi.",
       ],
     },
-    link: "https://github.com/Athallahsy",
   },
   {
     id: "art-2",
     side: "Side A · 2",
-    dateLabel: "AUG 2025",
-    title: "How I Found & Patched an IDOR Bug in My Own Laravel API",
+    dateLabel: "NOV 2026",
+    title: "One Flutter Codebase, Two Different Florist Android Apps",
     minutes: 4,
     color: "#e9ff2e",
     ink: "#0b0d12",
-    coverImage: "/images/taskflow.png",
-    coverPosition: "center top",
-    tags: ["laravel-12", "sanctum", "idor-fix"],
+    coverImage: "/images/case-flutter-flavors-ss.png",
+    coverPosition: "center center",
+    tags: ["flutter", "product-flavors", "riverpod"],
     excerpt: {
-      en: "Changing a numeric ID in a URL let User A view User B's transactions. Here is how Policies and feature tests locked it down permanently.",
-      id: "Mengganti angka ID di URL sempat membuat User A bisa mengintip transaksi User B. Ini cara saya menutupnya permanen dengan Laravel Policy & test.",
+      en: "Shipping Poppy Florist and JS Florist Android apps from a single Flutter codebase with two flavors, 16 screen designs, and 43 automated tests.",
+      id: "Membangun aplikasi Android Poppy Florist dan JS Florist dari satu codebase Flutter dengan dua flavor, 16 desain layar, dan 43 test otomatis.",
     },
     body: {
       en: [
-        "While building Finote's REST API with Laravel Sanctum, every authenticated request passed token checks, yet an endpoint like GET /api/transactions/42 only checked if a user was logged in, not if they owned record #42.",
-        "During a self-audit, swapping the ID exposed another account's financial category and amount. Classic Insecure Direct Object Reference (IDOR).",
-        "The fix had two layers: scoping Eloquent queries directly through `$request->user()->transactions()` AND enforcing Laravel Policies (`$this->authorize('view', $transaction)`) on every show, update, and delete action.",
-        "Finally, I added automated feature tests asserting 403/404 responses whenever User B probes User A's IDs so the regression can never ship again.",
+        "Poppy Florist and JS Florist needed separate Android apps with distinct themes and layouts, while talking to the store's existing backend API.",
+        "Instead of maintaining two forked repositories, I built both apps from one Flutter codebase using two product flavors with Riverpod and Dio, implementing 16 screen designs covering catalog, cart, checkout, payment, and order tracking.",
+        "Shared networking, state, and checkout flows live in one core layer while each flavor overrides its own branding, theme, and layout structure.",
+        "The codebase is covered by 43 automated tests, and the release build (APK) along with source code was handed over to the next IT for Play Store publishing.",
       ],
       id: [
-        "Saat membangun REST API Finote dengan Laravel Sanctum, semua endpoint memang sudah mewajibkan token login. Namun, endpoint seperti GET /api/transactions/42 awalnya hanya mengecek apakah user sudah login, bukan apakah data #42 itu milik mereka.",
-        "Saat melakukan audit mandiri, mengganti angka ID di URL ternyata menampilkan transaksi akun lain — celah klasik Insecure Direct Object Reference (IDOR).",
-        "Perbaikannya dilakukan di dua lapis: membatasi query Eloquent melalui relasi `$request->user()->transactions()` DAN menerapkan Laravel Policy (`$this->authorize('view', $transaction)`) di setiap aksi detail, ubah, dan hapus.",
-        "Terakhir, saya menambahkan automated feature test yang memverifikasi status 403/404 setiap kali User B mencoba mengakses ID milik User A agar bug ini tidak pernah kembali.",
+        "Poppy Florist dan JS Florist membutuhkan dua aplikasi Android dengan tema dan tata letak berbeda, tetapi terhubung ke API toko yang sudah ada.",
+        "Alih-alih memelihara dua repositori terpisah, saya membangun keduanya dari satu codebase Flutter memakai dua product flavor dengan Riverpod dan Dio, mengimplementasikan 16 desain layar untuk katalog, keranjang, checkout, pembayaran, dan pelacakan pesanan.",
+        "Lapisan networking, state, dan alur checkout dipakai bersama di core, sementara tiap flavor membawa konfigurasi tema dan tata letak masing-masing.",
+        "Kode didukung 43 test otomatis, dan build release (APK) beserta source code diserahkan ke IT penerus untuk publikasi Play Store.",
       ],
     },
-    link: "https://github.com/Athallahsy/finote",
   },
   {
     id: "art-3",
     side: "Side A · 3",
-    dateLabel: "JUL 2025",
-    title: "Designing AyamKu for My Dad (Not for Designers)",
-    minutes: 3,
+    dateLabel: "SEP 2026",
+    title: "Cutting Florist LCP from 23.1s to 3.6s & Fixing 12+ Checkout Bugs",
+    minutes: 4,
     color: "#22d3ff",
     ink: "#0b0d12",
-    coverImage: "/images/ayamku.png",
-    coverPosition: "center 30%",
-    tags: ["flutter", "hive-offline", "field-ux"],
+    coverImage: "/images/case-florist-lcp-ss.png",
+    coverPosition: "center center",
+    tags: ["performance", "checkout-security", "cpanel"],
     excerpt: {
-      en: "Why large buttons, zero jargon, and offline Hive storage mattered way more than trendy gradients when building an Android app for a real chicken farm.",
-      id: "Mengapa tombol besar, bahasa sederhana, dan penyimpanan offline Hive jauh lebih penting daripada efek gradasi saat membuat aplikasi untuk kandang ayam.",
+      en: "How converting ±250 images to WebP, bulk resizing, caching, and checkout security fixes transformed a live florist e-commerce site.",
+      id: "Bagaimana konversi ±250 gambar ke WebP, bulk resizing, caching, dan perbaikan keamanan checkout mengubah performa & keamanan toko bunga produksi.",
     },
     body: {
       en: [
-        "My father used to track daily chicken feed, mortality, and weekly expenses in handwritten paper notebooks. Most farm apps fail because they feel like cramped Excel spreadsheets on a 6-inch screen.",
-        "I built AyamKu in Flutter with one constraint: he must be able to log feed in under 10 seconds while standing inside the coop with dusty hands and bright sunlight.",
-        "We stripped out tiny icons, increased font contrast and tap targets, stored everything offline in Hive so weak rural signal never blocks an entry, and automated Starter/Grower/Finisher feed ratios.",
-        "Lesson learned: software gets used when it respects the user's real physical environment.",
+        "When I joined JS Florist & Poppy Florist as IT Staff / Support, the live e-commerce homepage (jsflorist.com) took 23.1 seconds to reach Largest Contentful Paint due to oversized uncompressed product photos.",
+        "Through automated bulk resizing (PHP script), converting ±250 images to WebP, and caching configuration on cPanel, homepage LCP dropped from 23.1s down to 3.6s.",
+        "Alongside speed, I audited the entire checkout flow and resolved 12+ security findings, including enforcing server-side price validation.",
+        "On the in-store Laravel POS built by a previous developer, I fixed duplicate transaction ID checkout errors and added cashier accounts, plus added an option to deactivate resigned staff in the CodeIgniter 4 attendance app without deleting attendance history.",
       ],
       id: [
-        "Ayah saya dulu mencatat pakan harian, kematian ayam, dan pengeluaran mingguan di buku tulis. Banyak aplikasi ternak gagal dipakai karena tampilannya seperti spreadsheet sempit di layar HP.",
-        "Saya merancang AyamKu di Flutter dengan satu syarat utama: ayah harus bisa mencatat pakan kurang dari 10 detik sambil berdiri di area kandang dengan pencahayaan terik.",
-        "Semua ikon kecil dibuang, ukuran font dan tombol diperbesar dengan kontras tinggi, data disimpan lokal secara offline memakai Hive agar tidak tergantung sinyal, dan rasio pakan Starter/Grower/Finisher dihitung otomatis.",
-        "Pelajarannya sederhana: software benar-benar terpakai saat ia menghormati kondisi nyata penggunanya.",
+        "Saat bergabung di JS Florist & Poppy Florist sebagai IT Staff / Support, halaman utama jsflorist.com sempat membutuhkan 23,1 detik untuk mencapai Largest Contentful Paint karena foto produk berukuran besar tanpa kompresi.",
+        "Melalui pengecilan dimensi massal (skrip PHP), konversi ±250 gambar ke WebP, dan konfigurasi caching di cPanel, LCP homepage turun drastis dari 23,1 detik menjadi 3,6 detik.",
+        "Selain kecepatan, saya mengaudit alur checkout dan menutup 12+ temuan keamanan, termasuk memastikan validasi harga berjalan di sisi server.",
+        "Di sistem POS Laravel buatan developer sebelumnya, saya memperbaiki error checkout akibat ID transaksi yang bentrok dan menambahkan akun kasir, serta menambah fitur nonaktifkan karyawan resign di aplikasi absensi CodeIgniter 4 tanpa menghapus riwayat kehadiran.",
       ],
     },
-    link: "https://github.com/Athallahsy/AyamKu",
   },
 ];

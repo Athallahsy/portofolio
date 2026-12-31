@@ -93,7 +93,7 @@ export default function Splash({ onComplete }: { onComplete: () => void }) {
       {/* Top Metal Lock Rail */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-[#232836] bg-[#090b10]/85">
         <span className="font-sign text-[11px] tracking-[0.2em] text-[#8a91a1]">
-          VOL. 05 // BANJARBARU - BOGOR
+          VOL. 05 // SEMARANG - BOGOR
         </span>
         <button
           type="button"

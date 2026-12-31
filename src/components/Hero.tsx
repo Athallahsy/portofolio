@@ -233,8 +233,8 @@ export default function Hero() {
             {/* Concise Bio */}
             <p className="font-body text-base sm:text-[17px] text-[#b9bfcc] max-w-[54ch] leading-relaxed mb-7 relative z-10">
               {lang === "id"
-                ? "IT Staff / Support di JS Florist & Poppy Florist & mahasiswa D4 TRPL Politeknik IDN (Sem 5). Membangun AI WhatsApp bot, merawat POS Laravel, mengamankan checkout, serta memangkas LCP web dari 23,1s ke 3,6s."
-                : "IT Staff / Support at JS Florist & Poppy Florist & D4 Software Engineering student (Sem 5). Building AI WhatsApp bots, maintaining Laravel POS systems, securing checkouts, and cutting LCP from 23.1s to 3.6s."}
+                ? "Sebelumnya IT Staff / Support di JS Florist & Poppy Florist (Sep 2026 – Des 2026) & mahasiswa D4 TRPL Politeknik IDN (Sem 5). Membangun AI WhatsApp bot, merawat POS Laravel, mengamankan checkout, serta memangkas LCP web dari 23,1s ke 3,6s."
+                : "Former IT Staff / Support at JS Florist & Poppy Florist (Sep 2026 – Dec 2026) & D4 Software Engineering student (Sem 5). Built an AI WhatsApp bot, maintained Laravel POS systems, secured checkouts, and cut LCP from 23.1s to 3.6s."}
             </p>
 
             {/* 2 Big Tilted Rounded-Rect Sticker CTAs (Yellow Email + Green WhatsApp) */}
@@ -259,6 +259,17 @@ export default function Hero() {
               >
                 <span>WHATSAPP</span>
                 <span>↗</span>
+              </a>
+
+              <a
+                href="/CV_Athallah_Muhammad_Syaffa_v6.pdf"
+                download
+                onClick={() => playClick()}
+                style={{ "--r": "-1deg" } as React.CSSProperties}
+                className="strike-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl border-2 border-[#f4f1ea] bg-[#f4f1ea] text-[#0b0d12] font-sign text-xs sm:text-sm uppercase tracking-wider shadow-[0_12px_28px_rgba(0,0,0,0.65)]"
+              >
+                <span>↓</span>
+                <span>{lang === "id" ? "Unduh CV" : "Download CV"}</span>
               </a>
             </div>
           </div>

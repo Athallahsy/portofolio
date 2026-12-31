@@ -139,29 +139,29 @@ export default function Projects() {
                         <span className="relative flex flex-col justify-start w-full h-full p-4 bg-[#10131a] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
                           <span className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
                             <span className="font-mono text-[10px] text-[#3dff8a] font-bold">
-                              WA-BOT · ONLINE
+                              {proj.metricsCard?.statusChip ?? "WA-BOT · TESTED LIVE"}
                             </span>
                             <span className="px-1.5 py-0.5 rounded bg-[#ffb12b] text-[#0b0d12] font-sign text-[9px]">
-                              PROD
+                              {proj.metricsCard?.badge ?? "PROD"}
                             </span>
                           </span>
                           <span className="mt-2.5 grid grid-cols-2 gap-2">
-                            <span className="p-2 rounded bg-[#181c26] border border-white/10">
-                              <span className="block text-[9px] uppercase text-[#8a91a1] font-bold">
-                                LCP SPEED
+                            {(proj.metricsCard?.stats ?? []).map((stat) => (
+                              <span
+                                key={stat.label}
+                                className="p-2 rounded bg-[#181c26] border border-white/10"
+                              >
+                                <span className="block text-[9px] uppercase text-[#8a91a1] font-bold">
+                                  {stat.label}
+                                </span>
+                                <span
+                                  className="block font-sign text-sm mt-0.5"
+                                  style={{ color: stat.valueColor }}
+                                >
+                                  {stat.value}
+                                </span>
                               </span>
-                              <span className="block font-sign text-sm text-[#e9ff2e] mt-0.5">
-                                23.1s -&gt; 3.6s
-                              </span>
-                            </span>
-                            <span className="p-2 rounded bg-[#181c26] border border-white/10">
-                              <span className="block text-[9px] uppercase text-[#8a91a1] font-bold">
-                                AUDIT FIXES
-                              </span>
-                              <span className="block font-sign text-sm text-[#3dff8a] mt-0.5">
-                                12+ PATCHED
-                              </span>
-                            </span>
+                            ))}
                           </span>
                         </span>
                       )}

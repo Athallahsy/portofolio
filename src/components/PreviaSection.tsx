@@ -79,13 +79,13 @@ export default function PreviaSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-7 mt-7 text-[#24262c] text-[16px] sm:text-[16.5px] leading-[1.55]">
             <p className="m-0">
               {lang === "id"
-                ? "IT Staff / Support di JS Florist & Poppy Florist Banjarbaru sekaligus mahasiswa D4 TRPL Politeknik IDN Bogor (Semester 5). Saya membangun bot WhatsApp AI untuk customer service & pemesanan, merawat sistem POS berbasis Laravel (memperbaiki error duplicate transaction ID & menambah akun kasir), serta mengelola hosting cPanel, database, dan backup produksi."
-                : "IT Staff / Support at JS Florist & Poppy Florist in Banjarbaru and D4 Software Engineering student at Politeknik IDN Bogor (Semester 5). I build AI-powered WhatsApp bots for customer service and ordering, maintain Laravel POS systems (fixing duplicate transaction ID errors and adding cashier accounts), and manage production cPanel hosting, databases, and backups."}
+                ? "Sebelumnya bertugas sebagai IT Staff / Support di JS Florist & Poppy Florist Banjarbaru (Sep 2026 – Des 2026) sekaligus mahasiswa D4 TRPL Politeknik IDN Bogor (Semester 5). Saya membangun bot WhatsApp AI untuk customer service & pemesanan, merawat sistem POS berbasis Laravel (memperbaiki error duplicate transaction ID & menambah akun kasir), serta mengelola hosting cPanel, database, dan backup produksi."
+                : "Former IT Staff / Support at JS Florist & Poppy Florist in Banjarbaru (Sep 2026 – Dec 2026) and D4 Software Engineering student at Politeknik IDN Bogor (Semester 5). I built an AI-powered WhatsApp bot for customer service and ordering, maintained Laravel POS systems (fixing duplicate transaction ID errors and adding cashier accounts), and managed production cPanel hosting, databases, and backups."}
             </p>
             <p className="m-0">
               {lang === "id"
-                ? "Di sistem live e-commerce, saya mengaudit alur checkout dan menutup 12+ temuan keamanan termasuk validasi harga di sisi server, serta memangkas LCP homepage dari 23,1 detik menjadi 3,6 detik melalui konversi WebP, bulk resizing, dan caching. Di luar kode, saya seorang Hafiz Al-Quran (30 Juz) dan siap pindah ke Bandung."
-                : "In live e-commerce production, I audited the checkout flow and resolved 12+ security findings including server-side price validation, and cut homepage LCP from 23.1s to 3.6s via WebP conversion, bulk resizing, and caching. Outside of code, I am a Hafiz of the Quran (30 Juz) and open to relocate to Bandung."}
+                ? "Di sistem live e-commerce, saya mengaudit alur checkout dan menutup 12+ temuan keamanan termasuk validasi harga di sisi server, serta memangkas LCP homepage dari 23,1 detik menjadi 3,6 detik melalui konversi WebP, bulk resizing, dan caching. Di luar kode, saya seorang Hafiz Al-Quran (30 Juz) dan terbuka onsite di Semarang dan Bandung, atau remote."
+                : "In live e-commerce production, I audited the checkout flow and resolved 12+ security findings including server-side price validation, and cut homepage LCP from 23.1s to 3.6s via WebP conversion, bulk resizing, and caching. Outside of code, I am a Hafiz of the Quran (30 Juz) and open to onsite in Semarang and Bandung, or remote."}
             </p>
           </div>
 
@@ -118,8 +118,8 @@ export default function PreviaSection() {
 
           <p className="m-0 mt-3.5 text-[15px] leading-[1.45] text-[#0b0d12]">
             {lang === "id"
-              ? "Berdomisili di Banjarbaru, Indonesia dan siap pindah ke Bandung untuk tim yang butuh software cepat, aman, dan benar-benar terpakai."
-              : "Based in Banjarbaru, Indonesia and open to relocating to Bandung for engineering teams building fast, secure software."}
+              ? "Berdomisili di Semarang, Indonesia dan terbuka onsite di Semarang dan Bandung, atau remote untuk tim yang butuh software cepat, aman, dan benar-benar terpakai."
+              : "Based in Semarang, Indonesia and open to onsite in Semarang and Bandung, or remote for engineering teams building fast, secure software."}
           </p>
 
           <a

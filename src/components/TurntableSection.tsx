@@ -20,6 +20,8 @@ export default function TurntableSection() {
   } = useStrike();
 
   const activeTrack = TRACKS[activeTrackIdx] ?? TRACKS[0];
+  const formatPeriod = (p: string | { en: string; id: string }) =>
+    typeof p === "string" ? p : p[lang];
 
   const sectionWrapRef = useRef<HTMLDivElement>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -303,7 +305,7 @@ export default function TurntableSection() {
                       {activeTrack.title}
                     </span>
                     <span className="font-extrabold text-[8px] sm:text-[10px] tracking-[0.06em] uppercase">
-                      {activeTrack.period}
+                      {formatPeriod(activeTrack.period)}
                     </span>
                     <span className="absolute left-[46.5%] top-[46.5%] w-[7%] aspect-square rounded-full bg-[#c9ced8]" />
                   </div>
@@ -455,7 +457,7 @@ export default function TurntableSection() {
                             ))}
                           </span>
                         )}
-                        <span>{track.period}</span>
+                        <span>{formatPeriod(track.period)}</span>
                       </span>
                     </button>
                   </li>
@@ -474,7 +476,7 @@ export default function TurntableSection() {
                 {activeTrack.role}
               </h3>
               <p className="mt-1.5 mb-0 text-[#4a4d55] text-[14px] font-bold tracking-[0.04em] uppercase">
-                {activeTrack.title} · {activeTrack.period}
+                {activeTrack.title} · {formatPeriod(activeTrack.period)}
               </p>
 
               <p className="mt-4 mb-0 text-[#24262c] text-[15.5px] leading-relaxed">

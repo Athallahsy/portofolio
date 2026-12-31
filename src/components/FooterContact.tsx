@@ -380,8 +380,8 @@ export default function FooterContact() {
               {lang === "id" ? (
                 <>
                   Butuh backend Laravel aman, bot WhatsApp AI, atau web &amp;
-                  aplikasi mobile yang cepat? Berdomisili di Banjarbaru dan siap
-                  pindah ke Bandung.{" "}
+                  aplikasi mobile yang cepat? Berdomisili di Semarang dan terbuka
+                  onsite di Semarang dan Bandung, atau remote.{" "}
                   <strong className="text-[#f4f1ea] font-extrabold">
                     Mari ngobrol.
                   </strong>
@@ -389,8 +389,8 @@ export default function FooterContact() {
               ) : (
                 <>
                   Need a secure Laravel backend, an AI WhatsApp ordering bot, or
-                  a crisp Next.js &amp; Flutter app? Based in Banjarbaru and
-                  open to relocate to Bandung.{" "}
+                  a crisp Next.js &amp; Flutter app? Based in Semarang and
+                  open to onsite in Semarang and Bandung, or remote.{" "}
                   <strong className="text-[#f4f1ea] font-extrabold">
                     Let&apos;s talk.
                   </strong>
@@ -510,6 +510,29 @@ export default function FooterContact() {
                   <path d="M9 18c-4.51 2-5-2-7-2" />
                 </svg>
                 <span>github.com/Athallahsy</span>
+              </a>
+
+              <a
+                href="/CV_Athallah_Muhammad_Syaffa_v6.pdf"
+                download
+                onClick={() => playClick()}
+                className="inline-flex items-center gap-2 text-[#b9bfcc] font-bold text-[15px] underline underline-offset-[5px] decoration-[#3b4250] hover:text-[#22d3ff] hover:decoration-[#22d3ff] transition-colors"
+              >
+                <svg
+                  className="w-[18px] h-[18px] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>{lang === "id" ? "Unduh CV" : "Download CV"}</span>
               </a>
             </div>
           </div>
@@ -936,7 +959,7 @@ export default function FooterContact() {
 
         <div className="max-w-[1320px] mx-auto mt-12 pt-[22px] border-t border-white/10 flex flex-wrap items-center justify-between gap-x-7 gap-y-3 text-[14px] text-[#8a91a1]">
           <p className="m-0">
-            © {new Date().getFullYear()} {PROFILE.fullName} · {PROFILE.location}
+            © {new Date().getFullYear()} {PROFILE.fullName} · {PROFILE.location[lang]}
           </p>
           <button
             type="button"

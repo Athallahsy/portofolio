@@ -12,7 +12,7 @@ const HERO_TAPE_ITEMS = [
   "WEBHOOK & HMAC",
   "GSAP & THREE.JS",
   "LCP 23.1S -> 3.6S",
-  "BANJARBARU -> BANDUNG",
+  "SEMARANG / BANDUNG / REMOTE",
 ];
 
 /**

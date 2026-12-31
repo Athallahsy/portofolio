@@ -62,8 +62,8 @@ export default function SinglesSection() {
 
             <p className="flex-1 basis-[280px] max-w-[64ch] pb-2 m-0 text-[#b9bfcc] text-[15.5px] sm:text-[16.5px] leading-[1.55]">
               {lang === "id"
-                ? "Catatan teknis terbaru tentang audit keamanan Laravel, optimasi LCP produksi, dan desain aplikasi lapangan. Tiga single, Side A."
-                : "Engineering write-ups on Laravel security fixes, production LCP optimization, and offline Flutter UX. Three singles, side A."}
+                ? "Catatan teknis produksi tentang bot WhatsApp AI deterministik, aplikasi Flutter dua flavor, dan optimasi LCP & checkout. Tiga single, Side A."
+                : "Production engineering write-ups on deterministic AI WhatsApp bots, multi-flavor Flutter apps, and LCP & checkout hardening. Three singles, side A."}
             </p>
           </div>
 
